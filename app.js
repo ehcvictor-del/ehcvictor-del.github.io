@@ -1,0 +1,27 @@
+(function(){
+var C=window.RV, KEY=C.key, q=new URLSearchParams(location.search), d={};
+try{d=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+if(q.get('u'))d.u=q.get('u'); if(q.get('p'))d.p=String(q.get('p')).split('|')[0];
+try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}
+var ok=/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(d.u||'') && (!C.p || /^[a-z0-9]{8,40}$/.test(d.p||""));
+var $=function(i){return document.getElementById(i)};
+var solo=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+try{ fetch('manifest.webmanifest').then(function(r){return r.json()}).then(function(m){ // manifiesto con TU enlace adentro
+  var abs=function(x){return new URL(x,location.href).href}; m.start_url=location.href; m.id=location.pathname+(d.p?'?p='+d.p:''); m.scope=abs('./');
+  m.icons.forEach(function(i){i.src=abs(i.src)}); var l=document.querySelector('link[rel=manifest]');
+  l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'})); }); }catch(e){}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js').catch(function(){});
+function abrir(){ $('inst').hidden=true; $('splash').hidden=false; var f=$('fr');
+  f.src=d.u+(C.p?'?p='+encodeURIComponent(d.p)+'&pwa=1':'?app=1&pwa=1'); f.onload=function(){setTimeout(function(){$('splash').hidden=true;f.style.display='block'},300)};
+  setTimeout(function(){$('splash').hidden=true;f.style.display='block'},6000); }
+if(!ok){$('splash').hidden=true;$('err').hidden=false;return;}
+if(solo||!q.has('instalar')){abrir();return;}
+// Pantalla para instalar
+$('splash').hidden=true; $('inst').hidden=false; var ev=null;
+var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+if(ios)$('mIos').hidden=false; else setTimeout(function(){ if(!ev)$('mOtro').hidden=false; },2500);
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;$('bInst').hidden=false;$('mOtro').hidden=true;});
+addEventListener('appinstalled',function(){$('bInst').hidden=true;$('mOtro').hidden=true;$('mOk').hidden=false;});
+$('bInst').onclick=function(){ if(!ev)return; ev.prompt(); ev.userChoice.then(function(r){ if(r.outcome==='accepted'){$('bInst').hidden=true;$('mOk').hidden=false;} ev=null; }); };
+$('bVer').onclick=abrir;
+})();
