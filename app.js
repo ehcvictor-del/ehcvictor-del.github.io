@@ -25,9 +25,16 @@ if(solo||!q.has('instalar')){abrir();return;}
 $('splash').hidden=true; $('inst').hidden=false; var ev=EV;
 if(!$('flecha')){var fl=document.createElement('div');fl.id='flecha';fl.hidden=true;fl.innerHTML='<b>⬆</b><span>Toca <b>⋮</b> y luego<br><b>«Instalar app»</b></span>';document.body.appendChild(fl);}
 function hay(e){ev=e;$('bInst').hidden=false;$('mOtro').hidden=true;$('flecha').hidden=true;} window.__rvBip=hay; if(ev)hay(ev);
-var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
-if(ios)$('mIos').hidden=false; else setTimeout(function(){ if(!ev){$('mOtro').hidden=false;$('flecha').hidden=false;} },1500);
+var ios=/iphone|ipad|ipod/i.test(navigator.userAgent), esp=null;
+// Android: Chrome solo deja instalar después de que la persona toca la página y pasan unos segundos.
+// Por eso el botón dorado sale desde el inicio: al tocarlo cuenta como "interacción" y en cuanto Chrome da permiso, queda listo para instalar.
+if(ios)$('mIos').hidden=false; else { $('bInst').hidden=false;
+  esp=setTimeout(function(){ if(!ev){$('mOtro').hidden=false;$('flecha').hidden=false;} },40000); }
+function listo(){ $('bInst').disabled=false; $('bInst').textContent='✅ Listo · toca para instalar'; $('bInst').classList.add('ya'); }
+var hay0=hay; hay=function(e){ hay0(e); clearTimeout(esp); if($('bInst').dataset.esperando)listo(); }; window.__rvBip=hay;
 addEventListener('appinstalled',function(){$('bInst').hidden=true;$('mOtro').hidden=true;$('flecha').hidden=true;$('mOk').hidden=false;});
-$('bInst').onclick=function(){ if(!ev)return; ev.prompt(); ev.userChoice.then(function(r){ if(r.outcome==='accepted'){$('bInst').hidden=true;$('mOk').hidden=false;} ev=null; }); };
+$('bInst').onclick=function(){ if(!ev){ var b=$('bInst'); if(b.dataset.esperando)return; b.dataset.esperando='1'; b.disabled=true; var n=30;
+    b.textContent='⏳ Preparando la instalación… '+n; var it=setInterval(function(){ if(ev){clearInterval(it);listo();return;} n--; if(n<=0){clearInterval(it); b.textContent='📲 Instalar la app'; b.disabled=false; delete b.dataset.esperando; $('mOtro').hidden=false;$('flecha').hidden=false; return;} b.textContent='⏳ Preparando la instalación… '+n; },1000); return; }
+  ev.prompt(); ev.userChoice.then(function(r){ if(r.outcome==='accepted'){$('bInst').hidden=true;$('mOk').hidden=false;} ev=null; }); };
 $('bVer').onclick=abrir;
 })();
