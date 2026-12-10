@@ -1,4 +1,5 @@
 (function(){
+var EV=null; addEventListener('beforeinstallprompt',function(e){e.preventDefault();EV=e;if(window.__rvBip)window.__rvBip(e);});
 var C=window.RV, KEY=C.key, q=new URLSearchParams(location.search), d={};
 try{d=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 if(q.get('u'))d.u=q.get('u'); if(q.get('p'))d.p=String(q.get('p')).split('|')[0];
@@ -21,11 +22,12 @@ function abrir(){ $('inst').hidden=true; $('splash').hidden=false; var f=$('fr')
 if(!ok){$('splash').hidden=true;$('err').hidden=false;return;}
 if(solo||!q.has('instalar')){abrir();return;}
 // Pantalla para instalar
-$('splash').hidden=true; $('inst').hidden=false; var ev=null;
+$('splash').hidden=true; $('inst').hidden=false; var ev=EV;
+if(!$('flecha')){var fl=document.createElement('div');fl.id='flecha';fl.hidden=true;fl.innerHTML='<b>⬆</b><span>Toca <b>⋮</b> y luego<br><b>«Instalar app»</b></span>';document.body.appendChild(fl);}
+function hay(e){ev=e;$('bInst').hidden=false;$('mOtro').hidden=true;$('flecha').hidden=true;} window.__rvBip=hay; if(ev)hay(ev);
 var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
-if(ios)$('mIos').hidden=false; else setTimeout(function(){ if(!ev)$('mOtro').hidden=false; },2500);
-addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;$('bInst').hidden=false;$('mOtro').hidden=true;});
-addEventListener('appinstalled',function(){$('bInst').hidden=true;$('mOtro').hidden=true;$('mOk').hidden=false;});
+if(ios)$('mIos').hidden=false; else setTimeout(function(){ if(!ev){$('mOtro').hidden=false;$('flecha').hidden=false;} },1500);
+addEventListener('appinstalled',function(){$('bInst').hidden=true;$('mOtro').hidden=true;$('flecha').hidden=true;$('mOk').hidden=false;});
 $('bInst').onclick=function(){ if(!ev)return; ev.prompt(); ev.userChoice.then(function(r){ if(r.outcome==='accepted'){$('bInst').hidden=true;$('mOk').hidden=false;} ev=null; }); };
 $('bVer').onclick=abrir;
 })();
