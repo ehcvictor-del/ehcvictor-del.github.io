@@ -17,8 +17,8 @@ function vistaPC(){ // botón 🖥/📱: ver como en la compu (zoom con dos dedo
     var k=on?Math.max(1,1280/Math.min(screen.width,screen.height||screen.width)):1; b.style.transformOrigin='left bottom'; b.style.transform='scale('+k+')'; };
   b.onclick=function(){on=!on;try{localStorage.setItem(VK,on?'1':'0')}catch(e){};pon();}; pon(); }
 function abrir(){ $('inst').hidden=true; $('splash').hidden=false; var f=$('fr');
-  f.src=d.u+(C.p?'?p='+encodeURIComponent(d.p)+'&pwa=1':'?app=1&pwa=1'); var t0=Date.now(); f.onload=function(){setTimeout(function(){$('splash').hidden=true;f.style.display='block'},Math.max(300,2300-(Date.now()-t0)))};
-  setTimeout(function(){$('splash').hidden=true;f.style.display='block'},6000); vistaPC(); }
+  f.src=d.u+(C.p?'?p='+encodeURIComponent(d.p)+'&pwa=1':'?app=1&pwa=1'); var t0=Date.now(); f.onload=function(){setTimeout(function(){$('splash').hidden=true;f.style.display='block'},Math.max(300,3700-(Date.now()-t0)))};
+  setTimeout(function(){$('splash').hidden=true;f.style.display='block'},7000); vistaPC(); }
 if(!ok){$('splash').hidden=true;$('err').hidden=false;return;}
 if(solo||!q.has('instalar')){abrir();return;}
 // Pantalla para instalar
