@@ -15,7 +15,8 @@ function vistaPC(){ // botón 🖥/📱: ver como en la compu (zoom con dos dedo
   if(!matchMedia('(pointer:coarse)').matches)return; var VK=KEY+'_pc', on;
   try{on=localStorage.getItem(VK)}catch(e){} on=on===null||on===undefined?(KEY==='rv_admin'):on==='1';
   var m=document.querySelector('meta[name=viewport]'), b=document.createElement('button'); b.id='bPc'; document.body.appendChild(b);
-  var pon=function(){ m.setAttribute('content',on?'width=1280':'width=device-width,initial-scale=1,viewport-fit=cover'); b.textContent=on?'📱':'🖥'; b.title=on?'Ver como celular':'Ver como en la compu'; };
+  var pon=function(){ m.setAttribute('content',on?'width=1280':'width=device-width,initial-scale=1,viewport-fit=cover'); b.textContent=on?'📱':'🖥'; b.title=on?'Ver como celular':'Ver como en la compu';
+    var k=on?Math.max(1,1280/Math.min(screen.width,screen.height||screen.width)):1; b.style.transformOrigin='left bottom'; b.style.transform='scale('+k+')'; };
   b.onclick=function(){on=!on;try{localStorage.setItem(VK,on?'1':'0')}catch(e){};pon();}; pon(); }
 function abrir(){ $('inst').hidden=true; $('splash').hidden=false; var f=$('fr');
   f.src=d.u+(C.p?'?p='+encodeURIComponent(d.p)+'&pwa=1':'?app=1&pwa=1'); var t0=Date.now(); f.onload=function(){setTimeout(function(){$('splash').hidden=true;f.style.display='block'},Math.max(300,2300-(Date.now()-t0)))};
