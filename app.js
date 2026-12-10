@@ -11,9 +11,15 @@ try{ fetch('manifest.webmanifest').then(function(r){return r.json()}).then(funct
   m.icons.forEach(function(i){i.src=abs(i.src)}); var l=document.querySelector('link[rel=manifest]');
   l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'})); }); }catch(e){}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js').catch(function(){});
+function vistaPC(){ // botón 🖥/📱: ver como en la compu (zoom con dos dedos) o como celular
+  if(!matchMedia('(pointer:coarse)').matches)return; var VK=KEY+'_pc', on;
+  try{on=localStorage.getItem(VK)}catch(e){} on=on===null||on===undefined?(KEY==='rv_admin'):on==='1';
+  var m=document.querySelector('meta[name=viewport]'), b=document.createElement('button'); b.id='bPc'; document.body.appendChild(b);
+  var pon=function(){ m.setAttribute('content',on?'width=1280':'width=device-width,initial-scale=1,viewport-fit=cover'); b.textContent=on?'📱':'🖥'; b.title=on?'Ver como celular':'Ver como en la compu'; };
+  b.onclick=function(){on=!on;try{localStorage.setItem(VK,on?'1':'0')}catch(e){};pon();}; pon(); }
 function abrir(){ $('inst').hidden=true; $('splash').hidden=false; var f=$('fr');
-  f.src=d.u+(C.p?'?p='+encodeURIComponent(d.p)+'&pwa=1':'?app=1&pwa=1'); f.onload=function(){setTimeout(function(){$('splash').hidden=true;f.style.display='block'},300)};
-  setTimeout(function(){$('splash').hidden=true;f.style.display='block'},6000); }
+  f.src=d.u+(C.p?'?p='+encodeURIComponent(d.p)+'&pwa=1':'?app=1&pwa=1'); var t0=Date.now(); f.onload=function(){setTimeout(function(){$('splash').hidden=true;f.style.display='block'},Math.max(300,2300-(Date.now()-t0)))};
+  setTimeout(function(){$('splash').hidden=true;f.style.display='block'},6000); vistaPC(); }
 if(!ok){$('splash').hidden=true;$('err').hidden=false;return;}
 if(solo||!q.has('instalar')){abrir();return;}
 // Pantalla para instalar
