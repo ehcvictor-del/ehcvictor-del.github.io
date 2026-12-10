@@ -6,10 +6,7 @@ try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}
 var ok=/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(d.u||'') && (!C.p || /^[a-z0-9]{8,40}$/.test(d.p||""));
 var $=function(i){return document.getElementById(i)};
 var solo=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-try{ fetch('manifest.webmanifest').then(function(r){return r.json()}).then(function(m){ // manifiesto con TU enlace adentro
-  var abs=function(x){return new URL(x,location.href).href}; m.start_url=location.href; m.id=location.pathname+(d.p?'?p='+d.p:''); m.scope=abs('./');
-  m.icons.forEach(function(i){i.src=abs(i.src)}); var l=document.querySelector('link[rel=manifest]');
-  l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'})); }); }catch(e){}
+if(/iphone|ipad|ipod/i.test(navigator.userAgent)){var ml=document.querySelector('link[rel=manifest]');if(ml)ml.remove();} // en iPhone el ícono guarda tu enlace completo
 if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js').catch(function(){});
 function vistaPC(){ // botón 🖥/📱: ver como en la compu (zoom con dos dedos) o como celular
   if(!matchMedia('(pointer:coarse)').matches)return; var VK=KEY+'_pc', on;
