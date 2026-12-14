@@ -17,8 +17,11 @@ function vistaPC(){ // botón 🖥/📱: ver como en la compu (zoom con dos dedo
     var k=on?Math.max(1,1280/Math.min(screen.width,screen.height||screen.width)):1; b.style.transformOrigin='left bottom'; b.style.transform='scale('+k+')'; document.documentElement.style.setProperty('--k',k); };
   b.onclick=function(){on=!on;try{localStorage.setItem(VK,on?'1':'0')}catch(e){};pon();}; pon(); }
 function abrir(){ $('inst').hidden=true; $('splash').hidden=false; var f=$('fr');
-  f.src=d.u+(C.p?'?p='+encodeURIComponent(d.p)+'&pwa=1':'?app=1&pwa=1'); var t0=Date.now(); f.onload=function(){setTimeout(function(){$('splash').hidden=true;f.style.display='block'},Math.max(300,5300-(Date.now()-t0)))};
-  setTimeout(function(){$('splash').hidden=true;f.style.display='block'},8500); vistaPC(); }
+  // La animación se queda puesta mientras carga; entra en cuanto la app avisa que ya está lista
+  var t0=Date.now(), ya=false; var entra=function(){ if(ya)return; ya=true; setTimeout(function(){$('splash').hidden=true;f.style.display='block'},Math.max(0,1500-(Date.now()-t0))); };
+  addEventListener('message',function(e){ if(e.data&&e.data.rv==='listo')entra(); });
+  f.onload=function(){setTimeout(entra,12000)}; setTimeout(entra,40000);
+  f.src=d.u+(C.p?'?p='+encodeURIComponent(d.p)+'&pwa=1':'?app=1&pwa=1'); vistaPC(); }
 if(!ok){$('splash').hidden=true;$('err').hidden=false;return;}
 if(solo||!q.has('instalar')){abrir();return;}
 // Pantalla para instalar
