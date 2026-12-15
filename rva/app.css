@@ -17,3 +17,4 @@ html,body{margin:0;height:100%;background:#000;color:#f5e6bf;font-family:Calibri
 .pan>*{zoom:var(--k,1)}
 
 .pan img.lg{width:min(92vw,620px);height:auto}.pan img.lg2{width:min(80vw,420px);height:auto}
+.pan>img.lg,.pan>img.lg2{zoom:1}.pan img.lg{width:min(92vw,calc(620px*var(--k,1)))}.pan img.lg2{width:min(80vw,calc(420px*var(--k,1)))}

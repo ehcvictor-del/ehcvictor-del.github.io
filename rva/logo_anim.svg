@@ -19,4 +19,4 @@
 @keyframes sube{0%{opacity:0;transform:translateY(30px)}100%{opacity:1;transform:none}}
 @keyframes fade{to{opacity:1}}
 @keyframes llena{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
-</style><g class="carga"><rect x="884" y="728" width="300" height="6" rx="3" fill="#2a2414"/><rect class="bar" x="884" y="728" width="300" height="6" rx="3" fill="#d4a84b"/></g></svg>
+</style></svg>
