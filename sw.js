@@ -8,7 +8,7 @@ self.addEventListener('push', e => {
   const d = j.data || j, n = j.notification || {};
   const app = d.app === 'v' ? 'v' : 'c';
   const titulo = d.title || n.title || (app === 'v' ? 'Préstamos RV' : 'Mis pagos RV');
-  e.waitUntil(self.registration.showNotification(titulo, { body: d.body || n.body || '', icon: '/icon-192.png', badge: '/icon-192.png',
+  e.waitUntil(self.registration.showNotification(titulo, { body: d.body || n.body || '', icon: '/icon-192.png', badge: '/badge-96.png',
     tag: 'rv' + Date.now(), data: { url: '/' + app + '/' + (d.ir ? '?ir=' + encodeURIComponent(d.ir) : '') } }));
 });
 self.addEventListener('notificationclick', e => {
