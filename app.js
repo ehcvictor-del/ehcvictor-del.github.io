@@ -36,6 +36,9 @@ addEventListener('message',function(e){ var m=e.data; if(!m||!m.rv||!deGoogle(e.
   if(m.rv==='av?'){ var est=avEstado(), s=avSt(); manda({rv:'av',estado:est,tok:est==='si'?s.tok:'',ir:IR}); IR='';
     if(est==='si') avToken().then(function(t){ if(t!==s.tok)manda({rv:'avTok',tok:t}); }).catch(function(){}); }
   if(m.rv==='avOn') avActivar().then(function(t){manda({rv:'avTok',tok:t})}).catch(function(err){manda({rv:'avErr',msg:String(err&&err.message||err),estado:avEstado()})});
+  if(m.rv==='avRenew'&&avEstado()==='si'){ var s4=avSt(); delete s4.tok; avGuarda(s4); // la nube dice que Google ya no acepta la llave: borrar la vieja y sacar una nueva
+    fbListo().then(function(){return navigator.serviceWorker.register('../sw.js')}).then(function(){return navigator.serviceWorker.ready}).then(function(){return firebase.messaging().deleteToken()}).catch(function(){})
+      .then(function(){return avToken()}).then(function(t){manda({rv:'avTok',tok:t})}).catch(function(err){manda({rv:'avErr',msg:String(err&&err.message||err),estado:avEstado()})}); }
   if(m.rv==='avNo'){ var s2=avSt(); s2.no=Date.now(); avGuarda(s2); manda({rv:'av',estado:avEstado()}); }
   if(m.rv==='avOff'){ var s3=avSt(), t3=s3.tok; delete s3.tok; s3.no=Date.now(); avGuarda(s3);
     if(t3&&window.firebase&&firebase.apps.length)try{firebase.messaging().deleteToken()}catch(x){} manda({rv:'avOffOk',tok:t3||'',estado:avEstado()}); }
